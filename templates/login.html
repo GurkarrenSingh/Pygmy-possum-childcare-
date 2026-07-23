@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pygmy Possum Early Learning</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<main class="auth-page">
+  <section class="auth-card" aria-labelledby="login-heading">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🐾</span>
+      <h1 id="login-heading">Pygmy Possum<br>Early Learning</h1>
+    </div>
+
+    <form class="auth-form" method="post" action="{{ url_for('login') }}" novalidate>
+      <label for="email">Username</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="you@email.com"
+        value="{{ email or '' }}"
+        autocomplete="username"
+        required>
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        required>
+
+      <button type="submit" class="btn btn-primary btn-large">Log In</button>
+    </form>
+
+    <p class="auth-footer">
+      New to Pygmy Possum?
+      <a href="{{ url_for('enroll') }}">Enroll now here</a>
+    </p>
+  </section>
+</main>
